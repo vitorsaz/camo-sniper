@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: #1a2a1a;
+    color: #e8e6e1;
+    min-height: 100vh;
+    image-rendering: pixelated;
+}
+
+/* Scanlines Effect */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    opacity: 0.4;
+}
+
+/* Pixel Box Styles */
+.pixel-box {
+    background: #2d3a28;
+    border: 4px solid #4a6a3a;
+    box-shadow:
+        8px 8px 0 #1a2a1a,
+        inset -4px -4px 0 #3a5a2a,
+        inset 4px 4px 0 #5a8a4a;
+}
+
+.pixel-box-accent {
+    background: linear-gradient(135deg, #3a5a2a 0%, #2d4a24 100%);
+    border: 4px solid #7cb518;
+    box-shadow:
+        8px 8px 0 #1a2a1a,
+        inset -4px -4px 0 #4a7a3a,
+        inset 4px 4px 0 #8ed070;
+}
+
+.pixel-box-gold {
+    background: linear-gradient(135deg, #4a4020 0%, #3a3018 100%);
+    border: 4px solid #ffd700;
+    box-shadow:
+        8px 8px 0 #1a2a1a,
+        inset -4px -4px 0 #5a5030,
+        inset 4px 4px 0 #6a6040;
+}
+
+/* Pixel Button */
+.pixel-button {
+    background: #5a8a4a;
+    border: 4px solid #7cb518;
+    box-shadow: 4px 4px 0 #2a4a1a;
+    padding: 8px 16px;
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.1s;
+    text-transform: uppercase;
+}
+
+.pixel-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #2a4a1a;
+}
+
+.pixel-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #2a4a1a;
+}
+
+/* Pixel Tab */
+.pixel-tab {
+    background: #2a3a24;
+    border: 4px solid #3a5a2a;
+    border-bottom: none;
+    padding: 12px 20px;
+    color: #6a8a5a;
+    font-size: 8px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.pixel-tab.active {
+    background: #3a5a2a;
+    border-color: #7cb518;
+    color: #7cb518;
+    z-index: 10;
+}
+
+.pixel-tab.active::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    font-size: 6px;
+    color: #ffd700;
+    animation: sparkle 1s ease-in-out infinite;
+}
+
+/* Blink Cursor */
+@keyframes blink-cursor {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.blink-cursor::after {
+    content: '_';
+    animation: blink-cursor 1s infinite;
+}
+
+/* Loading Animation */
+@keyframes loading-pulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.05);
+        filter: brightness(1.2);
+    }
+}
+
+.loading-logo {
+    animation: loading-pulse 1.5s ease-in-out infinite;
+}
+
+/* Progress Bar */
+@keyframes loading-progress {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+.loading-bar {
+    animation: loading-progress 4s linear forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a2a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4a6a3a;
+    border: 2px solid #1a2a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5a8a4a;
+}
+
+/* Background with image */
+.bg-battlefield {
+    background-image: url('/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
